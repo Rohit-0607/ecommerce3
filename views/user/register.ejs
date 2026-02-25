@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body style="display:flex;justify-content:center;align-items:center;height:100vh;background:#f4f4f4;font-family:Arial;">
+
+<div style="background:white;padding:30px;width:350px;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align:center;">Create Account</h2>
+
+    <form action="/register" method="POST">
+
+        <label>Username</label>
+        <input type="text" name="username" required style="width:100%;padding:8px;margin:8px 0;">
+
+        <label>Password</label>
+        <input type="password" name="password" required style="width:100%;padding:8px;margin:8px 0;">
+
+        <label>Select Role</label>
+        <select name="role" style="width:100%;padding:8px;margin:8px 0;">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit" style="width:100%;padding:10px;background:green;color:white;border:none;">
+            Register
+        </button>
+
+    </form>
+
+    <p style="text-align:center;margin-top:10px;">
+        <a href="/login">Already have account? Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>

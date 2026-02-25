@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="device-width", initial-scale="1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h2>Your Cart</h2>
+
+<% if(cart.length > 0){ %>
+
+<% cart.forEach(function(item){ %>
+
+<div>
+
+<h3><%= item.product_name %></h3>
+
+<!-- QUANTITY BUTTONS -->
+<a href="/decrease-cart/<%= item.product_id %>">
+<button>-</button>
+</a>
+
+<%= item.quantity %>
+
+<a href="/increase-cart/<%= item.product_id %>">
+<button>+</button>
+</a>
+
+<p>Total: ₹ <%= item.price * item.quantity %></p>
+
+</div>
+
+<hr>
+
+<% }) %>
+
+<a href="/checkout">
+<button>Checkout</button>
+</a>
+
+<% } else { %>
+
+<p>Cart is Empty</p>
+
+<% } %>
+</body>
+</html>

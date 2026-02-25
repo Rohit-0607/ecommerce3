@@ -1,0 +1,124 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* HEADINGS */
+h2{
+text-align:center;
+margin:20px 0;
+color:#333;
+}
+
+/* BUTTONS */
+button{
+background:#6C63FF;
+color:white;
+padding:8px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin:5px;
+transition:0.3s;
+}
+
+button:hover{
+background:#574fd6;
+}
+
+/* INPUT */
+input,textarea{
+width:100%;
+padding:8px;
+margin:5px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+/* LOGIN FORM */
+form{
+width:300px;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px #ccc;
+}
+
+/* PROFILE PAGE */
+.profile{
+text-align:center;
+margin-top:100px;
+}
+
+.profile button{
+width:200px;
+padding:10px;
+}
+
+/* PRODUCT LIST */
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+/* PRODUCT CARD */
+.product{
+background:white;
+border-radius:10px;
+padding:15px;
+margin:10px;
+width:250px;
+text-align:center;
+box-shadow:0 0 10px #ddd;
+transition:0.3s;
+}
+
+.product:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px #ccc;
+}
+
+.product img{
+width:120px;
+border-radius:5px;
+}
+
+/* TABLE */
+table{
+margin:auto;
+border-collapse:collapse;
+background:white;
+box-shadow:0 0 10px #ccc;
+}
+
+table th,table td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+/* SEARCH */
+input[type="text"]{
+width:300px;
+margin:auto;
+display:block;
+}
+
+/* CART BOX */
+.cart-box{
+background:white;
+padding:15px;
+margin:10px auto;
+width:400px;
+box-shadow:0 0 10px #ccc;
+border-radius:10px;
+text-align:center;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+    <h2>Checkout</h2>
+
+<% if(cart.length > 0){ %>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+
+<% cart.forEach(function(item){ %>
+
+<tr>
+<td><%= item.product_name %></td>
+<td><%= item.quantity %></td>
+<td>₹ <%= item.price * item.quantity %></td>
+</tr>
+
+<% }) %>
+
+</table>
+
+<h3>Total Amount: ₹ <%= total %></h3>
+
+<br>
+
+<a href="/place-order">
+<button>Place Order</button>
+</a>
+
+<% } else { %>
+
+<p>Cart is Empty</p>
+
+<% } %>
+</body>
+</html>

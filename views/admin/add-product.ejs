@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Product</title>
+
+<link rel="stylesheet" href="/style.css">
+<style>
+.container{
+display:flex;
+gap:50px;
+}
+
+.preview{
+border:1px solid #ccc;
+padding:20px;
+width:300px;
+}
+
+.preview img{
+width:100px;
+margin:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Add Product</h2>
+
+<div class="container">
+
+<!-- FORM SECTION -->
+<div>
+
+<form action="/admin/save-product" method="post" enctype="multipart/form-data">
+
+<input type="text" name="name" placeholder="Product Name" onkeyup="previewName(this.value)"><br><br>
+
+<textarea name="description" placeholder="Description" onkeyup="previewDesc(this.value)"></textarea><br><br>
+
+<input type="number" name="price" placeholder="Price" onkeyup="previewPrice(this.value)"><br><br>
+
+<input type="number" name="stock" placeholder="Stock" onkeyup="previewStock(this.value)"><br><br>
+
+<input type="text" name="category" placeholder="Category" onkeyup="previewCat(this.value)"><br><br>
+
+<input type="file" name="productImage" multiple onchange="previewImg(event)"><br><br>
+
+<button>Add Product</button>
+
+</form>
+
+</div>
+
+
+<!-- LIVE PREVIEW -->
+<div class="preview">
+
+<h3 id="pname">Product Name</h3>
+
+<div id="pimg"></div>
+
+<p id="pdesc">Description</p>
+<p id="pprice">Price</p>
+<p id="pcat">Category</p>
+<p id="pstock">Stock</p>
+
+</div>
+
+</div>
+
+<script>
+
+function previewName(val){
+document.getElementById("pname").innerText=val;
+}
+
+function previewDesc(val){
+document.getElementById("pdesc").innerText=val;
+}
+
+function previewPrice(val){
+document.getElementById("pprice").innerText="₹ "+val;
+}
+
+function previewCat(val){
+document.getElementById("pcat").innerText=val;
+}
+
+function previewStock(val){
+document.getElementById("pstock").innerText="Stock: "+val;
+}
+
+function previewImg(event){
+
+let container=document.getElementById("pimg");
+container.innerHTML="";
+
+for(let i=0;i<event.target.files.length;i++){
+
+let img=document.createElement("img");
+img.src=URL.createObjectURL(event.target.files[i]);
+
+container.appendChild(img);
+}
+
+}
+
+</script>
+
+</body>
+</html>

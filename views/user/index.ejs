@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h2>User Product List</h2>
+
+<!-- LIVE SEARCH INPUT -->
+<input 
+type="text" 
+placeholder="Search Product"
+onkeyup="liveSearch(this.value)"
+>
+
+<hr>
+
+<!-- PRODUCT LIST -->
+<div id="productList">
+
+<% product.forEach(function(p){ %>
+
+<div>
+
+<h3><%= p.product_name %></h3>
+
+<% if(p.images.length > 0){ %>
+<img src="/uploads/<%= p.images[0] %>" width="100">
+<% } %>
+
+<p>Description: <%= p.description %></p>
+<p>Price: ₹ <%= p.price %></p>
+<p>Category: <%= p.category %></p>
+<p>Stock: <%= p.stock %></p>
+
+<a href="/product/<%= p.product_id %>">
+View Details
+</a>
+
+<a href="/add-to-cart/<%= p.product_id %>?qty=1">
+Add To Cart
+</a>
+
+<hr>
+
+</div>
+
+<% }) %>
+
+</div>
+
+
+<script>
+
+function liveSearch(value){
+
+fetch(`/live-search?search=${value}`)
+.then(res=>res.json())
+.then(data=>{
+
+let html='';
+
+data.forEach(p=>{
+
+let img='';
+
+if(p.images){
+img=`<img src="/uploads/${p.images[0]}" width="100">`;
+}
+
+let highlight = p.priority == 1 ? "style='border:2px solid red;'" : "";
+
+html+=`
+<div ${highlight}>
+<h3>${p.product_name}</h3>
+${img}
+<p>Description: ${p.description}</p>
+<p>Price: ₹ ${p.price}</p>
+<p>Category: ${p.category}</p>
+<p>Stock: ${p.stock}</p>
+<a href="/product/${p.product_id}">View Details</a>
+<a href="/add-to-cart/${p.product_id}?qty=1">Add To Cart</a>
+<hr>
+</div>
+`;
+
+});
+
+document.getElementById("productList").innerHTML=html;
+
+});
+
+}
+
+</script>
+</body>
+</html>

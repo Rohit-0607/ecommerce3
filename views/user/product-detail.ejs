@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h2><%= product.product_name %></h2>
+
+<% product.images.forEach(function(img){ %>
+<img src="/uploads/<%= img %>" width="120">
+<% }) %>
+
+<p><b>Description:</b> <%= product.description %></p>
+<p><b>Price:</b> ₹ <%= product.price %></p>
+<p><b>Category:</b> <%= product.category %></p>
+<p><b>Stock Available:</b> <%= product.stock %></p>
+
+<a href="/add-to-cart/<%= product.product_id %>?qty=1">
+Add To Cart
+</a>
+</body>
+</html>
